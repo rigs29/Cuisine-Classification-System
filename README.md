@@ -242,7 +242,7 @@ Through this project, I gained practical experience in:
 Machine Learning Enthusiast
 
 - GitHub: https://github.com/rigs29
-- LinkedIn: *(Add your LinkedIn profile)*
+- LinkedIn: https://www.linkedin.com/in/rugved-kulkarni-b0ba03370?utm_source=share_via&utm_content=profile&utm_medium=member_android
 
 ---
 
