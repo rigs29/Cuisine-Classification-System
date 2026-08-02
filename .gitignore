@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+*.so
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (raw data is tracked; processed data can be regenerated)
+data/processed/*.csv
+data/processed/*.npz
+
+# Models (can be regenerated)
+models/*.pkl
+models/*.joblib
+
+# Output logs
+*.txt
+!requirements.txt
+!README.md
+
+# Project-specific
+fe_output.txt
+lr_output.txt
+lr_output2.txt
+mc_output.txt
+mc_output2.txt
+rf_output.txt
+tts_output.txt
