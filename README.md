@@ -1,110 +1,174 @@
-# Cuisine Classification System
+# 🍽️ Cuisine Classification System
 
-## Cognifyz ML Internship - Task 3
+> A Machine Learning project that predicts the **primary cuisine** of a restaurant based on its location, pricing, ratings, and other restaurant attributes.
 
-A complete machine-learning pipeline that classifies the primary cuisine of a restaurant based on its features (city, cost, rating, location, etc.). The pipeline runs from raw data exploration through model training, comparison, and an interactive Streamlit web app.
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-orange?logo=scikitlearn)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-red?logo=streamlit)
+![Plotly](https://img.shields.io/badge/Plotly-Visualization-blueviolet?logo=plotly)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
 
-## Project Structure
+## 📌 Project Overview
 
-```
+This project was developed as **Task 3** of the **Cognifyz Technologies Machine Learning Internship**.
+
+The goal is to build a supervised machine learning model capable of predicting the **primary cuisine** served by a restaurant using its geographical location, pricing information, ratings, and customer engagement.
+
+The project includes a complete ML pipeline—from raw data preprocessing to model comparison—and an interactive **Streamlit web application** for real-time cuisine prediction.
+
+---
+
+## ✨ Features
+
+- 📊 Dataset Exploration
+- 🧹 Data Cleaning & Preprocessing
+- 🔧 Feature Engineering
+- 📈 Exploratory Data Analysis (EDA)
+- 🤖 Logistic Regression Model
+- 🌲 Random Forest Classifier
+- 📉 Model Performance Comparison
+- 📊 Interactive Plotly Visualizations
+- 🌐 Streamlit Web Application
+- 📄 Professional Reports & Documentation
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|----------|--------------|
+| Programming | Python |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn |
+| Visualization | Plotly |
+| Web Framework | Streamlit |
+| Model Persistence | Joblib |
+| Notebook | Jupyter Notebook |
+
+---
+
+# 📂 Project Structure
+
+```text
 Cuisine-Classification-System/
-├── app.py                         # Streamlit interactive web app
+│
+├── app.py
 ├── README.md
 ├── requirements.txt
-├── .gitignore
 ├── LICENSE
 │
-├── data/
-│   ├── raw/                       # Original restaurant dataset (Dataset.csv)
-│   ├── processed/                 # Preprocessed & engineered feature matrices
-│   └── external/                  # External data placeholders
-│
-├── notebooks/
-│   └── Task3_Experiment.ipynb     # Jupyter notebook for experimentation
-│
 ├── src/
-│   ├── __init__.py
-│   ├── config.py                  # Centralized paths & configuration
-│   ├── utils.py                   # Shared utility functions
-│   ├── explore_dataset.py         # Module 1: Dataset exploration
-│   ├── preprocessing.py           # Module 2: Data cleaning & encoding
-│   ├── eda.py                     # Module 3: EDA with Plotly charts
-│   ├── feature_engineering.py     # Module 4: Feature engineering
-│   ├── train_test_split.py        # Module 5: Train-test split
-│   ├── logistic_regression_model.py  # Module 6: Logistic Regression
-│   ├── random_forest_model.py     # Module 7: Random Forest
-│   └── model_comparison.py        # Module 8: Model comparison & selection
-│
-├── models/
-│   ├── logistic_regression.pkl    # Trained Logistic Regression model
-│   ├── random_forest.pkl          # Trained Random Forest model (best model)
-│   ├── label_encoder.pkl          # Label encoder for cuisine names
-│   └── feature_encoder.pkl        # Feature encoders (OneHotEncoder, etc.)
-│
-├── visualizations/
-│   ├── cuisine_distribution.png
-│   ├── confusion_matrix.png
-│   ├── model_comparison.png
-│   └── feature_importance.png
-│
+├── data/
 ├── reports/
-│   ├── CODE_REVIEW_REPORT.md
-│   ├── MODEL_EVALUATION.md
-│   └── PROJECT_REPORT.md
-│
+├── visualizations/
 ├── tests/
-│   ├── test_preprocessing.py
-│   ├── test_models.py
-│   └── test_app.py
-│
+├── notebooks/
+├── models/
 ├── demo/
-│   └── task3_demo.mp4            # Demo video (placeholder)
-│
 └── assets/
-    ├── banner.png
-    ├── logo.png
-    └── icons
 ```
 
-## Pipeline Overview
+---
 
-| Module | Script                         | Description                                                                                                                                                    |
-| ------ | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1      | `explore_dataset.py`           | Load and explore the raw dataset (shape, columns, missing values, duplicates, cuisine distribution)                                                            |
-| 2      | `preprocessing.py`             | Handle missing values, remove duplicates, extract primary cuisine, encode categorical features and target labels                                               |
-| 3      | `eda.py`                       | Generate 6 interactive Plotly visualizations (cuisine distribution, top cuisines, city vs cuisine heatmap, rating/cuisine, price range/cuisine, votes/cuisine) |
-| 4      | `feature_engineering.py`       | One-hot encode categorical variables, log1p-transform skewed numerics, standard-scale all numeric features                                                     |
-| 5      | `train_test_split.py`          | 80/20 stratified train-test split with random_state=42                                                                                                         |
-| 6      | `logistic_regression_model.py` | Train Logistic Regression, evaluate on test set, display confusion matrix                                                                                      |
-| 7      | `random_forest_model.py`       | Train Random Forest (200 trees, balanced subsample), compare with Logistic Regression                                                                          |
-| 8      | `model_comparison.py`          | Compare both models side-by-side, create Plotly charts, select the best model using composite score                                                            |
-| App    | `app.py`                       | Streamlit web app for interactive cuisine prediction                                                                                                           |
+# ⚙️ Machine Learning Pipeline
 
-## Best Model: Random Forest
+```text
+Raw Dataset
+      │
+      ▼
+Dataset Exploration
+      │
+      ▼
+Data Preprocessing
+      │
+      ▼
+Feature Engineering
+      │
+      ▼
+Train-Test Split
+      │
+      ▼
+Model Training
+(Logistic Regression & Random Forest)
+      │
+      ▼
+Model Evaluation
+      │
+      ▼
+Model Comparison
+      │
+      ▼
+Streamlit Application
+```
 
-The Random Forest classifier was selected as the best model with:
+---
 
-- **Accuracy**: 33.05%
-- **F1 (weighted)**: 0.2832
-- **F1 (macro)**: 0.1168
-- **Composite score**: 0.2428
+# 📊 Models Used
 
-It outperformed Logistic Regression (composite 0.1863) on every metric except raw accuracy, thanks to its ability to capture non-linear interactions and handle rare cuisines via `class_weight='balanced_subsample'`.
+| Model | Purpose |
+|--------|---------|
+| Logistic Regression | Baseline Classification |
+| Random Forest | Final Classification Model |
 
-## How to Run
+---
 
-### 1. Install Dependencies
+# 🏆 Best Performing Model
+
+| Metric | Random Forest |
+|---------|--------------:|
+| Accuracy | **33.05%** |
+| Weighted F1 Score | **0.2832** |
+| Macro F1 Score | **0.1168** |
+| Composite Score | **0.2428** |
+
+Random Forest performed better than Logistic Regression due to its ability to model complex, non-linear relationships and better handle imbalanced cuisine classes.
+
+---
+
+# 📈 Visualizations
+
+The project includes interactive Plotly visualizations such as:
+
+- Cuisine Distribution
+- Top 15 Cuisines
+- City vs Cuisine Heatmap
+- Rating vs Cuisine
+- Price Range vs Cuisine
+- Votes vs Cuisine
+- Model Comparison Dashboard
+- Confusion Matrix
+
+---
+
+# 🚀 Getting Started
+
+### Clone Repository
+
+```bash
+git clone https://github.com/rigs29/Cuisine-Classification-System.git
+```
+
+### Move into Project
+
+```bash
+cd Cuisine-Classification-System
+```
+
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Run the Pipeline (in order)
+---
+
+# ▶️ Run the Project
+
+Run the pipeline modules:
 
 ```bash
-cd Cuisine-Classification-System
 python src/explore_dataset.py
 python src/preprocessing.py
 python src/eda.py
@@ -115,24 +179,77 @@ python src/random_forest_model.py
 python src/model_comparison.py
 ```
 
-### 3. Launch the Web App
+Launch the Streamlit application:
 
 ```bash
 streamlit run app.py
 ```
 
-## Requirements
+---
 
-- Python 3.8+
-- pandas, numpy
-- scikit-learn
-- plotly
-- streamlit
-- joblib
-- openpyxl, xlsxwriter (for Excel export)
+# 📁 Dataset
 
-## Author
+The dataset contains restaurant information including:
 
-**Rugved Kulkarni**  
-Cognifyz Machine Learning Internship - Task 3  
-02 August 2026
+- Restaurant Name
+- City
+- Country
+- Latitude & Longitude
+- Average Cost for Two
+- Currency
+- Price Range
+- Aggregate Rating
+- Votes
+- Cuisine Information
+
+---
+
+# 🧪 Testing
+
+Run all tests:
+
+```bash
+python -m pytest tests
+```
+
+---
+
+# 📷 Demo
+
+📹 Add your demo video or GIF inside the **demo/** folder and showcase the application's workflow.
+
+---
+
+# 📚 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Data Cleaning
+- Feature Engineering
+- Classification Algorithms
+- Hyperparameter Selection
+- Model Evaluation
+- Plotly Visualizations
+- Streamlit Application Development
+- Machine Learning Pipeline Design
+
+---
+
+# 👨‍💻 Author
+
+## Rugved Kulkarni
+
+Machine Learning Enthusiast
+
+- GitHub: https://github.com/rigs29
+- LinkedIn: *(Add your LinkedIn profile)*
+
+---
+
+# 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+⭐ If you found this project helpful, consider giving it a **Star** on GitHub!
